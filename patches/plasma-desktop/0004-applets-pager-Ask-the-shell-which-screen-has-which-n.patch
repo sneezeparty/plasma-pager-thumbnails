@@ -1,7 +1,7 @@
-From bae1b4e2ea2387605ca9e31d834672ba6db1cad3 Mon Sep 17 00:00:00 2001
+From 6567a3c91b7052a5fd7cb27aa453bdb4202a838e Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 07:03:39 -0700
-Subject: [PATCH 4/8] applets/pager: Ask the shell which screen has which
+Subject: [PATCH 4/9] applets/pager: Ask the shell which screen has which
  number
 
 The wallpaper of a screen was looked up by guessing that Plasma numbers
@@ -148,7 +148,7 @@ index aa758ebd0a..8c5aa7952e 100644
      int m_revision = 0;
  };
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 69f0f56264..22ba5bc055 100644
+index f80662064a..1dddfa5012 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -137,6 +137,7 @@ PlasmoidItem {

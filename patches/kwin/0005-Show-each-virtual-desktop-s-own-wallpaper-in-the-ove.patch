@@ -1,28 +1,28 @@
-From 1105db7d5772ecef133f3338da416328ff73c2e8 Mon Sep 17 00:00:00 2001
+From 976d76e436d874121e263cf3134f47efa8a6704d Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 06:13:15 -0700
-Subject: [PATCH 5/8] Show each virtual desktop's own wallpaper in the overview
+Subject: [PATCH 5/9] Show each virtual desktop's own wallpaper in the overview
 
 DesktopBackground reports the image of a desktop whose wallpaper differs from what the single desktop window shows, read from Plasma's containment configuration, and the overview's grid and desktop bar draw it.
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
 ---
- src/CMakeLists.txt                       |   1 +
- src/plugins/overview/qml/DesktopView.qml |  30 +++++-
- src/plugins/overview/qml/Main.qml        |  26 ++++-
- src/scripting/desktopbackgrounditem.cpp  |  43 ++++++++
- src/scripting/desktopbackgrounditem.h    |  30 ++++++
- src/scripting/desktopwallpapers.cpp      | 119 +++++++++++++++++++++++
- src/scripting/desktopwallpapers.h        |  71 ++++++++++++++
+ src/CMakeLists.txt                      |   1 +
+ src/plugins/overview/DesktopView.qml    |  30 +++++-
+ src/plugins/overview/Main.qml           |  26 +++++-
+ src/scripting/desktopbackgrounditem.cpp |  43 +++++++++
+ src/scripting/desktopbackgrounditem.h   |  30 ++++++
+ src/scripting/desktopwallpapers.cpp     | 119 ++++++++++++++++++++++++
+ src/scripting/desktopwallpapers.h       |  71 ++++++++++++++
  7 files changed, 317 insertions(+), 3 deletions(-)
  create mode 100644 src/scripting/desktopwallpapers.cpp
  create mode 100644 src/scripting/desktopwallpapers.h
 
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index ac1a3a566d..a5f13056fd 100644
+index e9f768311a..1dd0138fcb 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -199,6 +199,7 @@ target_sources(kwin PRIVATE
+@@ -200,6 +200,7 @@ target_sources(kwin PRIVATE
      screenedgegestures.cpp
      scripting/dbuscall.cpp
      scripting/desktopbackgrounditem.cpp
@@ -30,13 +30,13 @@ index ac1a3a566d..a5f13056fd 100644
      scripting/gesturehandler.cpp
      scripting/screenedgehandler.cpp
      scripting/scriptedeffect.cpp
-diff --git a/src/plugins/overview/qml/DesktopView.qml b/src/plugins/overview/qml/DesktopView.qml
-index bf5a5f0092..be8b5499d8 100644
---- a/src/plugins/overview/qml/DesktopView.qml
-+++ b/src/plugins/overview/qml/DesktopView.qml
+diff --git a/src/plugins/overview/DesktopView.qml b/src/plugins/overview/DesktopView.qml
+index 7f5eafea75..38e9b0afad 100644
+--- a/src/plugins/overview/DesktopView.qml
++++ b/src/plugins/overview/DesktopView.qml
 @@ -13,6 +13,33 @@ Item {
-     required property QtObject windowModel
-     required property QtObject desktop
+     required property KWinComponents.WindowModel windowModel
+     required property KWinComponents.VirtualDesktop desktop
  
 +    // Tells which image is this desktop's wallpaper when the desktop window shows another one
 +    KWinComponents.DesktopBackground {
@@ -78,11 +78,11 @@ index bf5a5f0092..be8b5499d8 100644
          }
      }
  }
-diff --git a/src/plugins/overview/qml/Main.qml b/src/plugins/overview/qml/Main.qml
-index 209d63131c..19a95efcfc 100644
---- a/src/plugins/overview/qml/Main.qml
-+++ b/src/plugins/overview/qml/Main.qml
-@@ -566,16 +566,38 @@ FocusScope {
+diff --git a/src/plugins/overview/Main.qml b/src/plugins/overview/Main.qml
+index 74b2013b54..3f395c3ea2 100644
+--- a/src/plugins/overview/Main.qml
++++ b/src/plugins/overview/Main.qml
+@@ -567,16 +567,38 @@ FocusScope {
                          anchors.fill: parent
                          anchors.margins: gridVal !== 0 ? Math.round(mainBackground.current * gridVal * (1.5 / gridScale.xScale)) : 0
                          activity: KWinComponents.Workspace.currentActivity
@@ -185,7 +185,7 @@ index c774b420cf..d1679d0c3a 100644
  
  } // namespace KWin
 diff --git a/src/scripting/desktopbackgrounditem.h b/src/scripting/desktopbackgrounditem.h
-index c5cb6f7711..44403f0782 100644
+index 56d18b8d3d..4fcd0aeba3 100644
 --- a/src/scripting/desktopbackgrounditem.h
 +++ b/src/scripting/desktopbackgrounditem.h
 @@ -6,6 +6,7 @@
@@ -196,7 +196,7 @@ index c5cb6f7711..44403f0782 100644
  #include "windowthumbnailitem.h"
  
  namespace KWin
-@@ -57,9 +58,34 @@ class DesktopBackgroundItem : public WindowThumbnailItem
+@@ -59,9 +60,34 @@ class DesktopBackgroundItem : public WindowThumbnailItem
       */
      Q_PROPERTY(KWin::VirtualDesktop *desktop READ desktop WRITE setDesktop NOTIFY desktopChanged)
  
@@ -231,7 +231,7 @@ index c5cb6f7711..44403f0782 100644
      void componentComplete() override;
  
      QString outputName() const;
-@@ -78,9 +104,13 @@ Q_SIGNALS:
+@@ -80,9 +106,13 @@ Q_SIGNALS:
      void outputChanged();
      void desktopChanged();
      void activityChanged();

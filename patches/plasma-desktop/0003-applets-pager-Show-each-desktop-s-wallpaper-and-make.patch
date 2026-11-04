@@ -1,7 +1,7 @@
-From 87da71f4d7cb4f3d0b1b4c8b4c95eda41f212ea4 Mon Sep 17 00:00:00 2001
+From 7982d7e6b45b9cc62d7b1da8fbfbc64596981a56 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 06:04:35 -0700
-Subject: [PATCH 3/8] applets/pager: Show each desktop's wallpaper, and make
+Subject: [PATCH 3/9] applets/pager: Show each desktop's wallpaper, and make
  outlines over thumbnails optional
 
 The pager draws the wallpaper of each virtual desktop per screen itself, read from the containments' wallpaper configuration, and asks for desktop streams without the background when it does. The settings page offers window outlines or live thumbnails as the tile style.
@@ -19,7 +19,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
  create mode 100644 applets/pager/desktopwallpapers.h
 
 diff --git a/applets/pager/CMakeLists.txt b/applets/pager/CMakeLists.txt
-index 69e0e4df48..d02d9fb1a8 100644
+index e083ad57fe..e19a5de0bc 100644
 --- a/applets/pager/CMakeLists.txt
 +++ b/applets/pager/CMakeLists.txt
 @@ -5,6 +5,7 @@ plasma_add_applet(org.kde.plasma.pager
@@ -36,8 +36,8 @@ index 69e0e4df48..d02d9fb1a8 100644
  target_link_libraries(org.kde.plasma.pager PRIVATE
 +    KF6::ConfigCore
      KF6::WindowSystem
-     Plasma::Plasma
      Plasma::Activities
+     PW::LibTaskManager
 diff --git a/applets/pager/desktopwallpapers.cpp b/applets/pager/desktopwallpapers.cpp
 new file mode 100644
 index 0000000000..dca48c3928
@@ -327,7 +327,7 @@ index 456a2f514f..5979bbd84e 100644
        <label>Whether to limit the Pager to the set of windows and the geometry of the screen the widget resides on.</label>
        <default>false</default>
 diff --git a/applets/pager/qml/configGeneral.qml b/applets/pager/qml/configGeneral.qml
-index 04b40c1127..369a0c8852 100644
+index 34f7ac1fa3..bcb646f381 100644
 --- a/applets/pager/qml/configGeneral.qml
 +++ b/applets/pager/qml/configGeneral.qml
 @@ -21,7 +21,9 @@ KCM.SimpleKCM {
@@ -350,10 +350,10 @@ index 04b40c1127..369a0c8852 100644
 +        }
 +
 +        QQC2.RadioButton {
-+            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Desktops show:") // qmllint disable unqualified
++            Kirigami.FormData.label: i18nc("@title:group prefix for radio button group", "Desktops show:")
 +            visible: !root.isActivityPager
 +            QQC2.ButtonGroup.group: tileStyleGroup
-+            text: i18nc("@option:radio what each desktop in the pager shows", "Window outlines") // qmllint disable unqualified
++            text: i18nc("@option:radio what each desktop in the pager shows", "Window outlines")
 +            checked: !root.cfg_showThumbnails
 +            onToggled: if (checked) root.cfg_showThumbnails = false;
 +        }
@@ -361,7 +361,7 @@ index 04b40c1127..369a0c8852 100644
 +        QQC2.RadioButton {
 +            visible: !root.isActivityPager
 +            QQC2.ButtonGroup.group: tileStyleGroup
-+            text: i18nc("@option:radio what each desktop in the pager shows", "Live thumbnails of the windows") // qmllint disable unqualified
++            text: i18nc("@option:radio what each desktop in the pager shows", "Live thumbnails of the windows")
 +            checked: root.cfg_showThumbnails
 +            onToggled: if (checked) root.cfg_showThumbnails = true;
 +        }
@@ -369,7 +369,7 @@ index 04b40c1127..369a0c8852 100644
 +        QQC2.CheckBox {
 +            id: showWallpaper
 +            visible: !root.isActivityPager
-+            text: i18nc("@option:check", "Show each desktop's wallpaper") // qmllint disable unqualified
++            text: i18nc("@option:check", "Show each desktop's wallpaper")
 +        }
 +
 +        Item {
@@ -380,22 +380,22 @@ index 04b40c1127..369a0c8852 100644
          QQC2.CheckBox {
              id: showWindowOutlines
  
-             Kirigami.FormData.label: i18nc("@title:group prefix for checkbox group", "General:") // qmllint disable unqualified
+             Kirigami.FormData.label: i18nc("@title:group prefix for checkbox group", "General:")
  
 +            visible: root.isActivityPager || !root.cfg_showThumbnails
-             text: i18nc("@option:check", "Show window outlines") // qmllint disable unqualified
+             text: i18nc("@option:check", "Show window outlines")
          }
  
          QQC2.CheckBox {
 -            id: showWindowIcons
--            text: i18nc("@option:check", "Show application icons on window outlines") // qmllint disable unqualified
+-            text: i18nc("@option:check", "Show application icons on window outlines")
 -            enabled: showWindowOutlines.checked
 +            id: showOutlinesOverThumbnails
 +
-+            Kirigami.FormData.label: i18nc("@title:group prefix for checkbox group", "General:") // qmllint disable unqualified
++            Kirigami.FormData.label: i18nc("@title:group prefix for checkbox group", "General:")
 +
 +            visible: !showWindowOutlines.visible
-+            text: i18nc("@option:check", "Show window outlines over the thumbnails") // qmllint disable unqualified
++            text: i18nc("@option:check", "Show window outlines over the thumbnails")
          }
  
          QQC2.CheckBox {
@@ -403,13 +403,13 @@ index 04b40c1127..369a0c8852 100644
 -            text: i18nc("@option:check", "Show live desktop thumbnails") // qmllint disable unqualified
 -            visible: !root.isActivityPager
 +            id: showWindowIcons
-+            text: i18nc("@option:check", "Show application icons on window outlines") // qmllint disable unqualified
++            text: i18nc("@option:check", "Show application icons on window outlines")
 +            enabled: showWindowOutlines.visible ? showWindowOutlines.checked : showOutlinesOverThumbnails.checked
          }
  
          QQC2.CheckBox {
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index db785f89d9..69f0f56264 100644
+index 628303a09c..f80662064a 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -8,7 +8,6 @@

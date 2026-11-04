@@ -1,7 +1,7 @@
-From e44d2a171b04b5ef63a4e8645c35cc67463a4a26 Mon Sep 17 00:00:00 2001
+From 601dff019152afc457e3b094f6401d89ae9f90e4 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Thu, 8 Oct 2026 17:57:56 -0700
-Subject: [PATCH 1/8] plugins/screencast: Add scaled window streams and virtual
+Subject: [PATCH 1/9] plugins/screencast: Add scaled window streams and virtual
  desktop streams
 
 Implements stream_window_scaled and stream_desktop from version 7 of zkde_screencast_unstable_v1. A fullscreen 1920x1080 window streamed for a 320x180 thumbnail goes from 8100 KiB to 225 KiB per buffer.
@@ -443,7 +443,7 @@ index 0000000000..47e4c80c0e
 +
 +} // namespace KWin
 diff --git a/src/plugins/screencast/screencastmanager.cpp b/src/plugins/screencast/screencastmanager.cpp
-index 5067461292..10b4dfddbb 100644
+index 73439b8930..0033afbbde 100644
 --- a/src/plugins/screencast/screencastmanager.cpp
 +++ b/src/plugins/screencast/screencastmanager.cpp
 @@ -12,10 +12,12 @@
@@ -568,10 +568,10 @@ index 13fcbe3e6b..8a30bf6c9d 100644
                               OutputInterface *output,
                               ScreencastV1Interface::CursorMode mode);
 diff --git a/src/plugins/screencast/windowscreencastsource.cpp b/src/plugins/screencast/windowscreencastsource.cpp
-index f1ec191a00..9f5948545e 100644
+index 760da89a49..7573ce200f 100644
 --- a/src/plugins/screencast/windowscreencastsource.cpp
 +++ b/src/plugins/screencast/windowscreencastsource.cpp
-@@ -27,8 +27,9 @@
+@@ -25,8 +25,9 @@
  namespace KWin
  {
  
@@ -582,7 +582,7 @@ index f1ec191a00..9f5948545e 100644
  {
      add(window);
  
-@@ -93,12 +94,27 @@ quint32 WindowScreenCastSource::drmFormat() const
+@@ -91,12 +92,27 @@ quint32 WindowScreenCastSource::drmFormat() const
  
  QSize WindowScreenCastSource::textureSize() const
  {
@@ -613,7 +613,7 @@ index f1ec191a00..9f5948545e 100644
  
  void WindowScreenCastSource::setRenderCursor(bool enable)
 diff --git a/src/plugins/screencast/windowscreencastsource.h b/src/plugins/screencast/windowscreencastsource.h
-index 80edd86ac8..4849b31386 100644
+index 73d52f40c1..730b4ba02e 100644
 --- a/src/plugins/screencast/windowscreencastsource.h
 +++ b/src/plugins/screencast/windowscreencastsource.h
 @@ -20,7 +20,10 @@ class WindowScreenCastSource : public ScreenCastSource

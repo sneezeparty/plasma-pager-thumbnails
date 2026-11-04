@@ -1,7 +1,7 @@
-From 6d5fe6e5a4c0bd141160bc5c22384639714a2042 Mon Sep 17 00:00:00 2001
+From afb5c2f9f2f096e22a3f742af7bc84ae8660e383 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 07:49:21 -0700
-Subject: [PATCH 5/8] applets/pager: Fixes for live thumbnails
+Subject: [PATCH 5/9] applets/pager: Fixes for live thumbnails
 
 - A click on a tile no longer resets the model, which restarted every
   desktop's stream.
@@ -224,7 +224,7 @@ index 8c5aa7952e..1aa37e0981 100644
 +    QHash<QString, QSize> m_imageSizes;
  };
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 22ba5bc055..78b9c4c987 100644
+index 1dddfa5012..e0e6e9664f 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -221,11 +221,38 @@ PlasmoidItem {

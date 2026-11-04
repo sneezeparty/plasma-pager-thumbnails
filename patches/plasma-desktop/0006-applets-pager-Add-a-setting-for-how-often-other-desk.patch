@@ -1,7 +1,7 @@
-From 7ca09142b4714743973e08dd695ab5c215dfe136 Mon Sep 17 00:00:00 2001
+From 8ba9c1b44e987f52dc38e2851401da94d838ed08 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:24:11 -0700
-Subject: [PATCH 6/8] applets/pager: Add a setting for how often other
+Subject: [PATCH 6/9] applets/pager: Add a setting for how often other
  desktops' thumbnails update
 
 1 to 30 times per second, 1 by default.
@@ -31,7 +31,7 @@ index 5979bbd84e..64e69425ad 100644
        <label>Whether to show the wallpaper of each virtual desktop.</label>
        <default>true</default>
 diff --git a/applets/pager/qml/configGeneral.qml b/applets/pager/qml/configGeneral.qml
-index 369a0c8852..9f2608270d 100644
+index bcb646f381..c30f491c77 100644
 --- a/applets/pager/qml/configGeneral.qml
 +++ b/applets/pager/qml/configGeneral.qml
 @@ -7,6 +7,7 @@
@@ -51,7 +51,7 @@ index 369a0c8852..9f2608270d 100644
      property alias cfg_showOnlyCurrentScreen: showOnlyCurrentScreen.checked
      property alias cfg_wrapPage: wrapPage.checked
 @@ -63,6 +65,31 @@ KCM.SimpleKCM {
-             text: i18nc("@option:check", "Show each desktop's wallpaper") // qmllint disable unqualified
+             text: i18nc("@option:check", "Show each desktop's wallpaper")
          }
  
 +        RowLayout {
@@ -83,7 +83,7 @@ index 369a0c8852..9f2608270d 100644
              Kirigami.FormData.isSection: true
              visible: !root.isActivityPager
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 78b9c4c987..a5864c0322 100644
+index e0e6e9664f..4a29c60291 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -578,6 +578,7 @@ PlasmoidItem {

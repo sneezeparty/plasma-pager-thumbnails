@@ -1,0 +1,57 @@
+From 55b8893c0bc980262fdfda1167c749e475a135ab Mon Sep 17 00:00:00 2001
+From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 07:06:54 -0800
+Subject: [PATCH 9/9] applets/pager: Link libplasma again for the corona lookup
+
+Plasma 6.8 dropped the link; DesktopWallpapers needs Plasma::Corona to map screen
+numbers to connectors. Also drop the last qmllint comments, as upstream did.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ applets/pager/CMakeLists.txt        | 1 +
+ applets/pager/qml/configGeneral.qml | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/applets/pager/CMakeLists.txt b/applets/pager/CMakeLists.txt
+index e19a5de0bc..d02d9fb1a8 100644
+--- a/applets/pager/CMakeLists.txt
++++ b/applets/pager/CMakeLists.txt
+@@ -18,6 +18,7 @@ plasma_add_applet(org.kde.plasma.pager
+ target_link_libraries(org.kde.plasma.pager PRIVATE
+     KF6::ConfigCore
+     KF6::WindowSystem
++    Plasma::Plasma
+     Plasma::Activities
+     PW::LibTaskManager
+     Qt::Core
+diff --git a/applets/pager/qml/configGeneral.qml b/applets/pager/qml/configGeneral.qml
+index 4119576aae..852db8a604 100644
+--- a/applets/pager/qml/configGeneral.qml
++++ b/applets/pager/qml/configGeneral.qml
+@@ -66,7 +66,7 @@ KCM.SimpleKCM {
+         }
+ 
+         RowLayout {
+-            Kirigami.FormData.label: i18nc("@label:spinbox how often thumbnails are updated", "Update other desktops:") // qmllint disable unqualified
++            Kirigami.FormData.label: i18nc("@label:spinbox how often thumbnails are updated", "Update other desktops:")
+             visible: !root.isActivityPager && root.cfg_showThumbnails
+             spacing: Kirigami.Units.smallSpacing
+ 
+@@ -77,7 +77,7 @@ KCM.SimpleKCM {
+             }
+ 
+             QQC2.Label {
+-                text: i18ncp("@label after a spinbox, 'Update other desktops: N times per second'", "time per second", "times per second", hiddenDesktopRefreshRate.value) // qmllint disable unqualified
++                text: i18ncp("@label after a spinbox, 'Update other desktops: N times per second'", "time per second", "times per second", hiddenDesktopRefreshRate.value)
+             }
+         }
+ 
+@@ -87,7 +87,7 @@ KCM.SimpleKCM {
+             wrapMode: Text.Wrap
+             font: Kirigami.Theme.smallFont
+             opacity: 0.7
+-            text: i18nc("@info", "The desktop you are on is always updated as it changes. Updating the others more often makes the programs on them do more work.") // qmllint disable unqualified
++            text: i18nc("@info", "The desktop you are on is always updated as it changes. Updating the others more often makes the programs on them do more work.")
+         }
+ 
+         Item {

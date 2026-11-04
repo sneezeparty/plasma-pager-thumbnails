@@ -1,7 +1,7 @@
-From 7875ba36944fce32500278163185dda30e0c41a2 Mon Sep 17 00:00:00 2001
+From f7f8fcf761ccfdbc9cf4f3b087d650deb4d1b661 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:41:59 -0700
-Subject: [PATCH 7/8] applets/pager: Limit the update rate of other desktops to
+Subject: [PATCH 7/9] applets/pager: Limit the update rate of other desktops to
  15
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
@@ -25,7 +25,7 @@ index 64e69425ad..9d429d67bd 100644
      <entry name="showWallpaper" type="Bool">
        <label>Whether to show the wallpaper of each virtual desktop.</label>
 diff --git a/applets/pager/qml/configGeneral.qml b/applets/pager/qml/configGeneral.qml
-index 9f2608270d..c44a245dff 100644
+index c30f491c77..4119576aae 100644
 --- a/applets/pager/qml/configGeneral.qml
 +++ b/applets/pager/qml/configGeneral.qml
 @@ -73,7 +73,7 @@ KCM.SimpleKCM {
@@ -38,7 +38,7 @@ index 9f2608270d..c44a245dff 100644
  
              QQC2.Label {
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index a5864c0322..965d455f1e 100644
+index 4a29c60291..f6ac1cdf17 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -578,7 +578,7 @@ PlasmoidItem {

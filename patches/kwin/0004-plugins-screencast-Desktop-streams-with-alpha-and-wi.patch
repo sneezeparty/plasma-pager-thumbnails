@@ -1,7 +1,7 @@
-From 96d6a41dfd8725ede3dedad81ac8658c3e83854f Mon Sep 17 00:00:00 2001
+From c97e52e8ef5dab37b9b358e66e90a61c968c361d Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 06:04:35 -0700
-Subject: [PATCH 4/8] plugins/screencast: Desktop streams with alpha and
+Subject: [PATCH 4/9] plugins/screencast: Desktop streams with alpha and
  without the background
 
 Desktop streams no longer offer a format without alpha, so areas no output covers are transparent, and the background can be left out for consumers that draw it themselves. Also adds a temporary environment knob for the hidden-window update interval, used for measuring.
@@ -91,7 +91,7 @@ index 242a20a203..854962e5fe 100644
      QList<Window *> m_windows;
      std::chrono::nanoseconds m_last{0};
 diff --git a/src/plugins/screencast/screencastmanager.cpp b/src/plugins/screencast/screencastmanager.cpp
-index 10b4dfddbb..f509d77164 100644
+index 0033afbbde..37d50b6d13 100644
 --- a/src/plugins/screencast/screencastmanager.cpp
 +++ b/src/plugins/screencast/screencastmanager.cpp
 @@ -96,6 +96,7 @@ void ScreencastManager::streamDesktop(ScreencastStreamV1Interface *waylandStream
@@ -124,10 +124,10 @@ index 8a30bf6c9d..862f66d355 100644
      void streamWaylandOutput(ScreencastStreamV1Interface *stream,
                               OutputInterface *output,
 diff --git a/src/plugins/screencast/screencastsource.h b/src/plugins/screencast/screencastsource.h
-index c15f81259b..d1cc83566a 100644
+index db9ab0d115..628f86f086 100644
 --- a/src/plugins/screencast/screencastsource.h
 +++ b/src/plugins/screencast/screencastsource.h
-@@ -30,6 +30,14 @@ public:
+@@ -33,6 +33,14 @@ public:
      virtual quint32 drmFormat() const = 0;
      virtual QSize textureSize() const = 0;
      virtual qreal devicePixelRatio() const = 0;
@@ -141,12 +141,12 @@ index c15f81259b..d1cc83566a 100644
 +    }
  
      virtual void setRenderCursor(bool enable) = 0;
-     virtual Region render(GLFramebuffer *target, const Region &bufferRepair) = 0;
+     virtual void setNextPresentationTimestamp(std::chrono::nanoseconds timestamp, uint32_t refreshRate) = 0;
 diff --git a/src/plugins/screencast/screencaststream.cpp b/src/plugins/screencast/screencaststream.cpp
-index 022e9658cc..a780f27508 100644
+index 1dbc85933c..dc654d5482 100644
 --- a/src/plugins/screencast/screencaststream.cpp
 +++ b/src/plugins/screencast/screencaststream.cpp
-@@ -788,7 +788,9 @@ spa_pod *ScreenCastStream::buildFormat(struct spa_pod_builder *b, enum spa_video
+@@ -803,7 +803,9 @@ spa_pod *ScreenCastStream::buildFormat(struct spa_pod_builder *b, enum spa_video
                              SPA_POD_Fraction(maxFramerate)),
                          0);
  
@@ -190,10 +190,10 @@ index 7871382183..be2d4d9234 100644
  
  private:
 diff --git a/src/window.cpp b/src/window.cpp
-index e082a2732f..4d0dd84a38 100644
+index 5826a42aba..0c2921a1fc 100644
 --- a/src/window.cpp
 +++ b/src/window.cpp
-@@ -4502,14 +4502,19 @@ void Window::unrefThrottledOffscreenRendering()
+@@ -4425,14 +4425,19 @@ void Window::unrefThrottledOffscreenRendering()
      updateOffscreenRendering(wasOffscreenRendering);
  }
  

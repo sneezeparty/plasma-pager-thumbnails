@@ -1,7 +1,7 @@
-From 383482ee2397e2bc624669f5304e49c6c945d09e Mon Sep 17 00:00:00 2001
+From bdee8cc4a734bd3a148d6da420db4b96580224ae Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:41:59 -0700
-Subject: [PATCH 8/8] plugins/screencast: Offer every alpha format for desktop
+Subject: [PATCH 8/9] plugins/screencast: Offer every alpha format for desktop
  streams, cap hidden updates at 15
 
 A desktop stream needs its alpha channel and offered ARGB8888 only. A
@@ -39,7 +39,7 @@ index ebad7f170a..4a3bec41c4 100644
  
  void DesktopScreenCastSource::setRenderCursor(bool enable)
 diff --git a/src/plugins/screencast/screencastmanager.cpp b/src/plugins/screencast/screencastmanager.cpp
-index 53e272b596..dbd0dfa602 100644
+index bebb2c1065..28ca36e01e 100644
 --- a/src/plugins/screencast/screencastmanager.cpp
 +++ b/src/plugins/screencast/screencastmanager.cpp
 @@ -126,9 +126,9 @@ void ScreencastManager::streamDesktop(ScreencastStreamV1Interface *waylandStream
@@ -55,10 +55,10 @@ index 53e272b596..dbd0dfa602 100644
  
      auto source = new DesktopScreenCastSource(desktop, logicalOutput, clampScaledSize(maxSize), excludeBackground, hiddenRate);
 diff --git a/src/plugins/screencast/screencaststream.cpp b/src/plugins/screencast/screencaststream.cpp
-index a780f27508..56fc3b1f71 100644
+index dc654d5482..0c2210ae19 100644
 --- a/src/plugins/screencast/screencaststream.cpp
 +++ b/src/plugins/screencast/screencaststream.cpp
-@@ -246,6 +246,19 @@ void ScreenCastStream::onStreamParamChanged(uint32_t id, const struct spa_pod *f
+@@ -258,6 +258,19 @@ void ScreenCastStream::onStreamParamChanged(uint32_t id, const struct spa_pod *f
              receivedModifiers.insert(values[i]);
          }
  
@@ -78,7 +78,7 @@ index a780f27508..56fc3b1f71 100644
          if (!m_dmabufParams || m_dmabufParams->width != m_resolution.width() || m_dmabufParams->height != m_resolution.height() || !receivedModifiers.contains(m_dmabufParams->modifier)) {
              // DRM_MOD_INVALID should be used as a last option. Do not just remove it it's the only
              // item on the list
-@@ -264,7 +277,7 @@ void ScreenCastStream::onStreamParamChanged(uint32_t id, const struct spa_pod *f
+@@ -276,7 +289,7 @@ void ScreenCastStream::onStreamParamChanged(uint32_t id, const struct spa_pod *f
              }
  
              qCDebug(KWIN_SCREENCAST) << objectName() << "Stream dmabuf modifiers received, offering our best suited modifier" << m_dmabufParams.has_value();
@@ -87,9 +87,9 @@ index a780f27508..56fc3b1f71 100644
              auto params = buildFormats(m_dmabufParams.has_value(), buffer);
              pw_stream_update_params(m_pwStream, params.data(), params.count());
              return;
-@@ -433,7 +446,19 @@ bool ScreenCastStream::createStream()
+@@ -453,7 +466,19 @@ bool ScreenCastStream::createStream()
      }
-     m_hasDmaBuf = testCreateDmaBuf(m_resolution, m_drmFormat, m_modifiers).has_value();
+     m_hasDmaBuf = testCreateDmaBuf(m_source->renderDevice(), m_resolution, m_drmFormat, m_modifiers).has_value();
  
 -    char buffer[2048];
 +    // A source that needs its alpha channel can't fall back to the same format without one,
@@ -98,7 +98,7 @@ index a780f27508..56fc3b1f71 100644
 +    if (m_hasDmaBuf && m_source->keepAlpha()) {
 +        for (const quint32 format : {DRM_FORMAT_ARGB8888, DRM_FORMAT_ABGR8888, DRM_FORMAT_RGBA8888}) {
 +            const auto it = supported.constFind(format);
-+            if (format != m_drmFormat && it != supported.constEnd() && testCreateDmaBuf(m_resolution, format, *it).has_value()) {
++            if (format != m_drmFormat && it != supported.constEnd() && testCreateDmaBuf(m_source->renderDevice(), m_resolution, format, *it).has_value()) {
 +                m_alternativeFormats.append({format, *it});
 +            }
 +        }
@@ -108,7 +108,7 @@ index a780f27508..56fc3b1f71 100644
      QList<const spa_pod *> params = buildFormats(false, buffer);
  
      pw_stream_add_listener(m_pwStream, &m_streamListener, &m_pwStreamEvents, this);
-@@ -692,7 +717,7 @@ void ScreenCastStream::resize(const QSize &resolution)
+@@ -699,7 +724,7 @@ void ScreenCastStream::updateStreamSize(const QSize &resolution)
      }
      m_resolution = resolution;
  
@@ -117,7 +117,7 @@ index a780f27508..56fc3b1f71 100644
      auto params = buildFormats(false, buffer);
      pw_stream_update_params(m_pwStream, params.data(), params.count());
  }
-@@ -748,12 +773,12 @@ void ScreenCastStream::invalidateCursor()
+@@ -755,12 +780,12 @@ void ScreenCastStream::invalidateCursor()
      m_cursor.invalid = true;
  }
  
@@ -131,31 +131,31 @@ index a780f27508..56fc3b1f71 100644
 +    spa_pod_builder podBuilder = SPA_POD_BUILDER_INIT(buffer, 4096);
      spa_fraction defFramerate = SPA_FRACTION(0, 1);
      spa_fraction minFramerate = SPA_FRACTION(0, 1);
-     spa_fraction maxFramerate = SPA_FRACTION(m_source->refreshRate() / 1000, 1);
-@@ -766,6 +791,9 @@ QList<const spa_pod *> ScreenCastStream::buildFormats(bool fixate, char buffer[2
-             params.append(buildFormat(&podBuilder, dmabufFormat, &resolution, &defFramerate, &minFramerate, &maxFramerate, {m_dmabufParams->modifier}, SPA_POD_PROP_FLAG_MANDATORY));
+     spa_fraction maxFramerate = SPA_FRACTION(m_source->refreshRate(), 1000);
+@@ -778,6 +803,9 @@ QList<const spa_pod *> ScreenCastStream::buildFormats(bool fixate, char buffer[2
+             params.append(buildFormat(&podBuilder, dmabufFormat, defaultSize, minSize, maxSize, &defFramerate, &minFramerate, &maxFramerate, {m_dmabufParams->modifier}, SPA_POD_PROP_FLAG_MANDATORY));
          }
-         params.append(buildFormat(&podBuilder, dmabufFormat, &resolution, &defFramerate, &minFramerate, &maxFramerate, m_modifiers, SPA_POD_PROP_FLAG_MANDATORY | SPA_POD_PROP_FLAG_DONT_FIXATE));
+         params.append(buildFormat(&podBuilder, dmabufFormat, defaultSize, minSize, maxSize, &defFramerate, &minFramerate, &maxFramerate, m_modifiers, SPA_POD_PROP_FLAG_MANDATORY | SPA_POD_PROP_FLAG_DONT_FIXATE));
 +        for (const auto &[format, modifiers] : m_alternativeFormats) {
-+            params.append(buildFormat(&podBuilder, drmFormatToSpaVideoFormat(format), &resolution, &defFramerate, &minFramerate, &maxFramerate, modifiers, SPA_POD_PROP_FLAG_MANDATORY | SPA_POD_PROP_FLAG_DONT_FIXATE));
++            params.append(buildFormat(&podBuilder, drmFormatToSpaVideoFormat(format), defaultSize, minSize, maxSize, &defFramerate, &minFramerate, &maxFramerate, modifiers, SPA_POD_PROP_FLAG_MANDATORY | SPA_POD_PROP_FLAG_DONT_FIXATE));
 +        }
      }
-     params.append(buildFormat(&podBuilder, shmFormat, &resolution, &defFramerate, &minFramerate, &maxFramerate, {}, 0));
+     params.append(buildFormat(&podBuilder, shmFormat, defaultSize, minSize, maxSize, &defFramerate, &minFramerate, &maxFramerate, {}, 0));
      return params;
 diff --git a/src/plugins/screencast/screencaststream.h b/src/plugins/screencast/screencaststream.h
-index d0af11d647..612da9c2fb 100644
+index 57aed668ac..d8c4c21e9b 100644
 --- a/src/plugins/screencast/screencaststream.h
 +++ b/src/plugins/screencast/screencaststream.h
-@@ -88,7 +88,7 @@ private:
+@@ -89,7 +89,7 @@ private:
      void onStreamRemoveBuffer(pw_buffer *buffer);
  
      bool createStream();
 -    QList<const spa_pod *> buildFormats(bool fixate, char buffer[2048]);
 +    QList<const spa_pod *> buildFormats(bool fixate, char buffer[4096]);
      void updateParams();
-     void resize(const QSize &resolution);
+     void updateStreamSize(const QSize &resolution);
      void coreFailed(const QString &errorMessage);
-@@ -120,6 +120,8 @@ private:
+@@ -126,6 +126,8 @@ private:
      spa_video_info_raw m_videoFormat;
      QString m_error;
      ModifierList m_modifiers;

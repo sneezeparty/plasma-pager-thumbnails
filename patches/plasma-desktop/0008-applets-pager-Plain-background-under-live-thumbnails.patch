@@ -1,7 +1,7 @@
-From 6e525962bc6d69b9eedb6411aac5f4f62a6e10fc Mon Sep 17 00:00:00 2001
+From f479daa5cae910a113c93e3254022f33b00ae62a Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Sun, 25 Oct 2026 06:41:35 -0700
-Subject: [PATCH 8/8] applets/pager: Plain background under live thumbnails
+Subject: [PATCH 8/9] applets/pager: Plain background under live thumbnails
  without the wallpaper, blend alpha frames
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 8/8] applets/pager: Plain background under live thumbnails
  1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 965d455f1e..00306971fa 100644
+index f6ac1cdf17..daa0cb8dcc 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -553,6 +553,18 @@ PlasmoidItem {

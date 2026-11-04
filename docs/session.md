@@ -107,9 +107,15 @@ The log says "system packages changed" and the thumbnails are gone.
     echo live-N > ~/kde/live-next
 
 If the host is behind Fedora, pin the container to the host's versions first. `pin-list.txt`
-shows the package set; Fedora's `updates-archive` repository has the older builds.
+shows the package set; Fedora's `updates-archive` repository has the older builds (install
+`fedora-repos-archive` first). A build too recent for the archive is on Koji: take the signed
+copy under `kojipkgs.fedoraproject.org/packages/<name>/<version>/<release>/data/signed/<key>/`
+and check it with `rpm -K` in the container.
 
-Plasma 6.8 changes the code under the patches. Port them before rebuilding.
+A new Plasma minor release or Fedora release needs more: a container on the host's Fedora
+release, and the patches rebased onto the new tag (`git rebase --onto vNEW vOLD
+pager-thumbnails` in each checkout; set the base in `make-live.sh`). Move `build-live/` aside
+so that nothing configured against the old release is reused.
 
 ## Roll back
 

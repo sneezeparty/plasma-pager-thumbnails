@@ -1,7 +1,7 @@
-From 3d2fb0a9124bfe88d73078017f8f4f3a362532cc Mon Sep 17 00:00:00 2001
+From 96fc0d6309f1db1e76d8c0d9d8611d58223637a4 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Thu, 8 Oct 2026 18:57:18 -0700
-Subject: [PATCH 3/8] plugins/screencast: Hold desktop streams back while a
+Subject: [PATCH 3/9] plugins/screencast: Hold desktop streams back while a
  fullscreen window is active
 
 Keeps thumbnail rendering out of the way of games and videos.
