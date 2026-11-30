@@ -1,4 +1,4 @@
-From afb5c2f9f2f096e22a3f742af7bc84ae8660e383 Mon Sep 17 00:00:00 2001
+From 8d97cf3975524df5d1e5f64ab5d49ac81fc3d083 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 07:49:21 -0700
 Subject: [PATCH 5/9] applets/pager: Fixes for live thumbnails
@@ -224,10 +224,10 @@ index 8c5aa7952e..1aa37e0981 100644
 +    QHash<QString, QSize> m_imageSizes;
  };
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 1dddfa5012..e0e6e9664f 100644
+index ba39e60a9f..0ab188a84e 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
-@@ -221,11 +221,38 @@ PlasmoidItem {
+@@ -225,11 +225,38 @@ PlasmoidItem {
              required property var decoration//: null
  
              source: decoration ?? undefined
@@ -266,7 +266,7 @@ index 1dddfa5012..e0e6e9664f 100644
      Timer {
          id: dragTimer
          interval: 1000
-@@ -507,11 +534,17 @@ PlasmoidItem {
+@@ -511,11 +538,17 @@ PlasmoidItem {
                                  clip: true
  
                                  Image {
@@ -285,7 +285,7 @@ index 1dddfa5012..e0e6e9664f 100644
                                      asynchronous: true
                                      cache: true
                                      smooth: true
-@@ -529,11 +562,13 @@ PlasmoidItem {
+@@ -533,11 +566,13 @@ PlasmoidItem {
  
                          anchors.fill: parent
                          z: 0 // Below the window rectangles
@@ -300,7 +300,7 @@ index 1dddfa5012..e0e6e9664f 100644
  
                              TaskManager.ScreencastingRequest {
                                  id: desktopStream
-@@ -566,7 +601,9 @@ PlasmoidItem {
+@@ -570,7 +605,9 @@ PlasmoidItem {
                              readonly property bool isActive: model.IsActive
                              readonly property int stackingOrder: model.StackingOrder
                              // Over a live thumbnail the rectangle is only a drag handle, unless outlines are wanted there too
@@ -311,7 +311,7 @@ index 1dddfa5012..e0e6e9664f 100644
                          }
  
                          delegate: WindowDelegate {
-@@ -575,6 +612,8 @@ PlasmoidItem {
+@@ -579,6 +616,8 @@ PlasmoidItem {
                              onMinimizedChanged: desktop.updateSubTextIfNeeded()
                              onDisplayChanged: desktop.updateSubTextIfNeeded()
  
@@ -320,7 +320,7 @@ index 1dddfa5012..e0e6e9664f 100644
                              z: 1 + stackingOrder
                              /* since we move clipRect with 1, move it back */
                              x: Math.round(geometry.x * pagerItemGrid.widthScaleFactor) - 1
-@@ -610,7 +649,9 @@ PlasmoidItem {
+@@ -614,7 +653,9 @@ PlasmoidItem {
                                  anchors.fill: parent
  
                                  drag.target: windowRect
@@ -331,7 +331,7 @@ index 1dddfa5012..e0e6e9664f 100644
                                  drag.axis: Drag.XAndYAxis
                                  drag.minimumX: 0
                                  drag.maximumX: root.width - windowRect.width
-@@ -649,12 +690,13 @@ PlasmoidItem {
+@@ -653,12 +694,13 @@ PlasmoidItem {
                                          // Will reset the model, destroying the reparented drag delegate that
                                          // is no longer bound to model.Geometry.
                                          root.dragging = false;

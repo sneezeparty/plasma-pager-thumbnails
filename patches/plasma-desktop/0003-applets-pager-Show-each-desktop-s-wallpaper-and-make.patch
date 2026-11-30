@@ -1,4 +1,4 @@
-From 7982d7e6b45b9cc62d7b1da8fbfbc64596981a56 Mon Sep 17 00:00:00 2001
+From a6571847117572283c8c40bc1367737e63e1b884 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 06:04:35 -0700
 Subject: [PATCH 3/9] applets/pager: Show each desktop's wallpaper, and make
@@ -409,7 +409,7 @@ index 34f7ac1fa3..bcb646f381 100644
  
          QQC2.CheckBox {
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 628303a09c..f80662064a 100644
+index f7f8f8fee1..60f1d3bdc3 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -8,7 +8,6 @@
@@ -420,7 +420,7 @@ index 628303a09c..f80662064a 100644
  import QtQuick.Layouts
  import org.kde.plasma.plasmoid
  import org.kde.plasma.core as PlasmaCore
-@@ -136,6 +135,10 @@ PlasmoidItem {
+@@ -141,6 +140,10 @@ PlasmoidItem {
          }
      }
  
@@ -431,7 +431,7 @@ index 628303a09c..f80662064a 100644
      PagerModel {
          id: pagerModel
  
-@@ -394,8 +397,8 @@ PlasmoidItem {
+@@ -398,8 +401,8 @@ PlasmoidItem {
                  component PagerFrame : KSvg.FrameSvgItem {
                      anchors.fill: parent
                      imagePath: "widgets/pager"
@@ -442,7 +442,7 @@ index 628303a09c..f80662064a 100644
                  }
  
                  PagerFrame {
-@@ -465,75 +468,82 @@ PlasmoidItem {
+@@ -469,75 +472,82 @@ PlasmoidItem {
                      width: desktop.width - 2 * x
                      height: desktop.height - 2 * y
  
@@ -582,7 +582,7 @@ index 628303a09c..f80662064a 100644
                      }
  
                      Repeater {
-@@ -554,6 +564,8 @@ PlasmoidItem {
+@@ -558,6 +568,8 @@ PlasmoidItem {
                              readonly property bool minimized: model.IsMinimized
                              readonly property bool isActive: model.IsActive
                              readonly property int stackingOrder: model.StackingOrder
@@ -591,7 +591,7 @@ index 628303a09c..f80662064a 100644
                          }
  
                          delegate: WindowDelegate {
-@@ -568,9 +580,9 @@ PlasmoidItem {
+@@ -572,9 +584,9 @@ PlasmoidItem {
                              y: Math.round(geometry.y * pagerItemGrid.heightScaleFactor) - 1
                              width: Math.round(geometry.width * pagerItemGrid.widthScaleFactor)
                              height: Math.round(geometry.height * pagerItemGrid.heightScaleFactor)
@@ -603,7 +603,7 @@ index 628303a09c..f80662064a 100644
                                      return "transparent";
                                  } else if (desktop.isCurrent) {
                                      if (isActive) {
-@@ -587,7 +599,7 @@ PlasmoidItem {
+@@ -591,7 +603,7 @@ PlasmoidItem {
                                  }
                              }
  

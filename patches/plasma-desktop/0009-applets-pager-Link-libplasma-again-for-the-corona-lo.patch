@@ -1,4 +1,4 @@
-From 55b8893c0bc980262fdfda1167c749e475a135ab Mon Sep 17 00:00:00 2001
+From cf9d57f6b1897c8fdbd913b39358ddab81edf709 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Wed, 4 Nov 2026 07:06:54 -0800
 Subject: [PATCH 9/9] applets/pager: Link libplasma again for the corona lookup

@@ -1,4 +1,4 @@
-From 0f820ece4f675e1d7851ab8e45ed881d4999f03a Mon Sep 17 00:00:00 2001
+From 604cd6edd0830c5102960ee51ffb58b4a2aba0e3 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Thu, 8 Oct 2026 18:06:59 -0700
 Subject: [PATCH 2/9] plugins/screencast: Make idle desktop streams cheap

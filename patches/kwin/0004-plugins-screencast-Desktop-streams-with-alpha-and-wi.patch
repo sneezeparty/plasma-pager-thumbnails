@@ -1,4 +1,4 @@
-From c97e52e8ef5dab37b9b358e66e90a61c968c361d Mon Sep 17 00:00:00 2001
+From 79938607d1bc847f7ce0398b14d7db283ae859bb Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 06:04:35 -0700
 Subject: [PATCH 4/9] plugins/screencast: Desktop streams with alpha and
@@ -143,7 +143,7 @@ index db9ab0d115..628f86f086 100644
      virtual void setRenderCursor(bool enable) = 0;
      virtual void setNextPresentationTimestamp(std::chrono::nanoseconds timestamp, uint32_t refreshRate) = 0;
 diff --git a/src/plugins/screencast/screencaststream.cpp b/src/plugins/screencast/screencaststream.cpp
-index 1dbc85933c..dc654d5482 100644
+index 4667d17733..53645ada9f 100644
 --- a/src/plugins/screencast/screencaststream.cpp
 +++ b/src/plugins/screencast/screencaststream.cpp
 @@ -803,7 +803,9 @@ spa_pod *ScreenCastStream::buildFormat(struct spa_pod_builder *b, enum spa_video

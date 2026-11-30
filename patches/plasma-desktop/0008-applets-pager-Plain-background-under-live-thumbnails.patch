@@ -1,4 +1,4 @@
-From f479daa5cae910a113c93e3254022f33b00ae62a Mon Sep 17 00:00:00 2001
+From a57bf005c2b32c71c14c29f4241b08bd83fe4dc3 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Sun, 25 Oct 2026 06:41:35 -0700
 Subject: [PATCH 8/9] applets/pager: Plain background under live thumbnails
@@ -9,10 +9,10 @@ Subject: [PATCH 8/9] applets/pager: Plain background under live thumbnails
  1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index f6ac1cdf17..daa0cb8dcc 100644
+index bc5a258abf..52a28fd815 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
-@@ -553,6 +553,18 @@ PlasmoidItem {
+@@ -557,6 +557,18 @@ PlasmoidItem {
                          }
                      }
  
@@ -31,7 +31,7 @@ index f6ac1cdf17..daa0cb8dcc 100644
                      Loader {
                          id: thumbnailLoader
  
-@@ -569,6 +581,9 @@ PlasmoidItem {
+@@ -573,6 +585,9 @@ PlasmoidItem {
                              nodeId: desktopStream.nodeId
                              // An item that isn't shown pauses its stream
                              visible: !root.covered
@@ -41,7 +41,7 @@ index f6ac1cdf17..daa0cb8dcc 100644
  
                              TaskManager.ScreencastingRequest {
                                  id: desktopStream
-@@ -576,8 +591,8 @@ PlasmoidItem {
+@@ -580,8 +595,8 @@ PlasmoidItem {
                                  outputName: Plasmoid.configuration.showOnlyCurrentScreen ? root.Screen.name : ""
                                  maxSize: Qt.size(Math.ceil(clipRect.width * root.Screen.devicePixelRatio),
                                                   Math.ceil(clipRect.height * root.Screen.devicePixelRatio))

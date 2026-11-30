@@ -1,4 +1,4 @@
-From ebed262e7c1ab0913350c9b910e4933ee6b0b771 Mon Sep 17 00:00:00 2001
+From d8558ef887d8c97dd009ea3c07542a7b86b7390c Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 07:49:21 -0700
 Subject: [PATCH 6/9] plugins/screencast: Only repaint desktop streams for

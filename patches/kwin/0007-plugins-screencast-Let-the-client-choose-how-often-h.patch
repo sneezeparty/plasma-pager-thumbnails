@@ -1,4 +1,4 @@
-From 3218d66062a4f4ede8d4ed0428b23065e5cdab8e Mon Sep 17 00:00:00 2001
+From 309ab88f137981198e7bbd22e262e4c5b92a1183 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:24:11 -0700
 Subject: [PATCH 7/9] plugins/screencast: Let the client choose how often

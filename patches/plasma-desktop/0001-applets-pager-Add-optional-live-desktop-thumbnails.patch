@@ -1,4 +1,4 @@
-From 646b321032cd92bf173ca5f04c0630eb8c58fdec Mon Sep 17 00:00:00 2001
+From 0c836bd53ca63484e32e51cbed9e8e5442ba4d67 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Thu, 8 Oct 2026 17:57:56 -0700
 Subject: [PATCH 1/9] applets/pager: Add optional live desktop thumbnails
@@ -53,7 +53,7 @@ index 23074d9ab6..34f7ac1fa3 100644
              id: showOnlyCurrentScreen
              text: i18nc("@option:check", "Show only current screen")
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 5c0fc00394..0a4b4736bf 100644
+index 069beb3434..a34744558e 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -17,6 +17,8 @@ import org.kde.draganddrop as DnD
@@ -65,7 +65,7 @@ index 5c0fc00394..0a4b4736bf 100644
  
  import org.kde.kcmutils as KCM
  import org.kde.config as KConfig
-@@ -391,7 +393,8 @@ PlasmoidItem {
+@@ -395,7 +397,8 @@ PlasmoidItem {
                  component PagerFrame : KSvg.FrameSvgItem {
                      anchors.fill: parent
                      imagePath: "widgets/pager"
@@ -75,7 +75,7 @@ index 5c0fc00394..0a4b4736bf 100644
                  }
  
                  PagerFrame {
-@@ -461,6 +464,31 @@ PlasmoidItem {
+@@ -465,6 +468,31 @@ PlasmoidItem {
                      width: desktop.width - 2 * x
                      height: desktop.height - 2 * y
  
@@ -107,7 +107,7 @@ index 5c0fc00394..0a4b4736bf 100644
                      Repeater {
                          id: windowRectRepeater
  
-@@ -493,9 +521,11 @@ PlasmoidItem {
+@@ -497,9 +525,11 @@ PlasmoidItem {
                              y: Math.round(geometry.y * pagerItemGrid.heightScaleFactor) - 1
                              width: Math.round(geometry.width * pagerItemGrid.widthScaleFactor)
                              height: Math.round(geometry.height * pagerItemGrid.heightScaleFactor)
@@ -121,7 +121,7 @@ index 5c0fc00394..0a4b4736bf 100644
                                      if (isActive) {
                                          return root.windowActiveOnActiveDesktopColor;
                                      } else {
-@@ -510,7 +540,7 @@ PlasmoidItem {
+@@ -514,7 +544,7 @@ PlasmoidItem {
                                  }
                              }
  

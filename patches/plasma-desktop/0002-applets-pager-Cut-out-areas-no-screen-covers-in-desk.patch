@@ -1,4 +1,4 @@
-From f71e075f15cb2683821ba021d214b38bdcf5da65 Mon Sep 17 00:00:00 2001
+From 4c9050ed64ca91e872d08746370ad0ebea8bfddd Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Thu, 8 Oct 2026 18:57:18 -0700
 Subject: [PATCH 2/9] applets/pager: Cut out areas no screen covers in desktop
@@ -12,7 +12,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
  1 file changed, 56 insertions(+), 9 deletions(-)
 
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 0a4b4736bf..628303a09c 100644
+index a34744558e..f7f8f8fee1 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
 @@ -8,6 +8,7 @@
@@ -23,7 +23,7 @@ index 0a4b4736bf..628303a09c 100644
  import QtQuick.Layouts
  import org.kde.plasma.plasmoid
  import org.kde.plasma.core as PlasmaCore
-@@ -469,24 +470,70 @@ PlasmoidItem {
+@@ -473,24 +474,70 @@ PlasmoidItem {
  
                          // Whether a thumbnail is being shown, the window rectangles
                          // then only act as invisible drag handles.

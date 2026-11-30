@@ -1,4 +1,4 @@
-From 8ba9c1b44e987f52dc38e2851401da94d838ed08 Mon Sep 17 00:00:00 2001
+From 647ca2c51eda5430800e94e87286d72e71d80749 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:24:11 -0700
 Subject: [PATCH 6/9] applets/pager: Add a setting for how often other
@@ -83,10 +83,10 @@ index bcb646f381..c30f491c77 100644
              Kirigami.FormData.isSection: true
              visible: !root.isActivityPager
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index e0e6e9664f..4a29c60291 100644
+index 0ab188a84e..aa02df2ceb 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
-@@ -578,6 +578,7 @@ PlasmoidItem {
+@@ -582,6 +582,7 @@ PlasmoidItem {
                                                   Math.ceil(clipRect.height * root.Screen.devicePixelRatio))
                                  // With the wallpaper drawn above, the stream only has to bring the windows
                                  excludeBackground: wallpaperLayer.active

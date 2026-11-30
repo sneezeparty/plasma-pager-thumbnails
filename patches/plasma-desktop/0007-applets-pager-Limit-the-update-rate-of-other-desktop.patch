@@ -1,4 +1,4 @@
-From f7f8fcf761ccfdbc9cf4f3b087d650deb4d1b661 Mon Sep 17 00:00:00 2001
+From bfa51109d56a9654e776bb4a9c1d7bd160136aba Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 10:41:59 -0700
 Subject: [PATCH 7/9] applets/pager: Limit the update rate of other desktops to
@@ -38,10 +38,10 @@ index c30f491c77..4119576aae 100644
  
              QQC2.Label {
 diff --git a/applets/pager/qml/main.qml b/applets/pager/qml/main.qml
-index 4a29c60291..f6ac1cdf17 100644
+index aa02df2ceb..bc5a258abf 100644
 --- a/applets/pager/qml/main.qml
 +++ b/applets/pager/qml/main.qml
-@@ -578,7 +578,7 @@ PlasmoidItem {
+@@ -582,7 +582,7 @@ PlasmoidItem {
                                                   Math.ceil(clipRect.height * root.Screen.devicePixelRatio))
                                  // With the wallpaper drawn above, the stream only has to bring the windows
                                  excludeBackground: wallpaperLayer.active

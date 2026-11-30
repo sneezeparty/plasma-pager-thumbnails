@@ -1,4 +1,4 @@
-From 9ebe14e816a7887d078792b6c2f8c6b98b425b07 Mon Sep 17 00:00:00 2001
+From 0bfc8f621a6f2fa5698eb22ae932b745c53fbb99 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Wed, 4 Nov 2026 07:06:54 -0800
 Subject: [PATCH 9/9] plugins/screencast: Port desktop streams to the Plasma

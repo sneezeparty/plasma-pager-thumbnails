@@ -1,4 +1,4 @@
-From 236247f1bbb137a2bae53ec1126348a1aa64d608 Mon Sep 17 00:00:00 2001
+From 6ec198670cacefe5b9c6c07ddbcf9f884a460431 Mon Sep 17 00:00:00 2001
 From: sneezeparty <38020091+sneezeparty@users.noreply.github.com>
 Date: Fri, 9 Oct 2026 07:49:21 -0700
 Subject: [PATCH 3/4] libtaskmanager: Don't re-request an unchanged stream,
