@@ -6,6 +6,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Qt.labs.folderlistmodel
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.taskmanager as TaskManager
 import "Sources.js" as Sources
@@ -51,6 +52,24 @@ WallpaperItem {
         copy[desktopId] = pick;
         root.picks = copy;
         publish.restart();
+    }
+
+    // Right-click on the desktop: move this desktop's folder on to its next image now.
+    contextualActions: [nextWallpaperAction]
+
+    PlasmaCore.Action {
+        id: nextWallpaperAction
+        text: "Next Wallpaper"
+        icon.name: "user-desktop"
+        visible: Sources.effective(root.settings, root.currentDesktop).mode === "folder"
+        onTriggered: {
+            for (let i = 0; i < resolvers.count; ++i) {
+                const resolver = resolvers.itemAt(i);
+                if (resolver && resolver.desktopId === root.currentDesktop) {
+                    resolver.advance();
+                }
+            }
+        }
     }
 
     onScreenNameChanged: updateCurrentDesktop()
@@ -105,6 +124,7 @@ WallpaperItem {
 
     // One resolver per virtual desktop: turns its image-or-folder into the image to show.
     Repeater {
+        id: resolvers
         model: desktops.desktopIds
 
         Item {
@@ -152,6 +172,28 @@ WallpaperItem {
                 const index = Sources.next(entry, folder.count, root.screenName + desktopId, tick, held);
                 image = String(folder.get(index, "fileUrl"));
                 root.setPick(desktopId, { url: image, tick: tick, folder: entry.url, order: entry.order });
+            }
+
+            // Skip ahead by hand. The new pick keeps the current interval, so it stays up until
+            // the interval rolls over and the folder carries on from it as usual.
+            function advance() {
+                if (!isFolder || folder.status !== FolderListModel.Ready || folder.count < 2) {
+                    return;
+                }
+                const held = folder.indexOf(image);
+                let index;
+                if (entry.order === "random") {
+                    index = Math.floor(Math.random() * (held >= 0 ? folder.count - 1 : folder.count));
+                    if (held >= 0 && index >= held) {
+                        index += 1;
+                    }
+                } else if (entry.order === "reverse") {
+                    index = held >= 0 ? (held - 1 + folder.count) % folder.count : folder.count - 1;
+                } else {
+                    index = held >= 0 ? (held + 1) % folder.count : 0;
+                }
+                image = String(folder.get(index, "fileUrl"));
+                root.setPick(desktopId, { url: image, tick: Sources.tick(entry, root.now), folder: entry.url, order: entry.order });
             }
 
             visible: false
